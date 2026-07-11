@@ -47,7 +47,7 @@ export default function WebScreen() {
             </Text>
             <Pressable
               style={styles.ctaButton}
-              onPress={() => WebBrowser.openBrowserAsync('https://www.uees.edu.ec')}>
+              onPress={() => WebBrowser.openBrowserAsync('https://ecotec.edu.ec/')}>
               <Text style={styles.ctaButtonText}>VISITAR PORTAL INSTITUCIONAL</Text>
               <MaterialIcons name="open-in-new" size={16} color={Palette.white} />
             </Pressable>

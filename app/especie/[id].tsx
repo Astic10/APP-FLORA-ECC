@@ -32,7 +32,7 @@ export default function EspecieDetailScreen() {
         </Pressable>
         <Text style={styles.headerTitle}>Ficha Técnica</Text>
         <View style={styles.headerActions}>
-          <Pressable onPress={() => WebBrowser.openBrowserAsync('https://www.uees.edu.ec')}>
+          <Pressable onPress={() => WebBrowser.openBrowserAsync('https://ecotec.edu.ec/')}>
             <Text style={styles.webLink}>Sitio Web</Text>
           </Pressable>
           <Pressable style={styles.iconButton} onPress={() => toggleSaved(item.id)} hitSlop={8}>
