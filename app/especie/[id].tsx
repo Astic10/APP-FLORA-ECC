@@ -4,7 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { getSpeciesById } from '@/constants/species';
+import { getSpeciesBySlug } from '@/constants/species';
 import { Fonts, Palette, Radius, Shadow, Spacing, Type } from '@/constants/theme';
 import { useSaved } from '@/contexts/saved-context';
 
@@ -12,7 +12,7 @@ export default function EspecieDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { isSaved, toggleSaved } = useSaved();
-  const item = getSpeciesById(id ?? '');
+  const item = getSpeciesBySlug(id ?? '');
 
   if (!item) {
     return (
@@ -22,7 +22,21 @@ export default function EspecieDetailScreen() {
     );
   }
 
-  const saved = isSaved(item.id);
+  const saved = isSaved(item.slug);
+  const historyText = [item.historiaEvolucion.origen, item.historiaEvolucion.dispersion, item.historiaEvolucion.evolucion]
+    .filter(Boolean)
+    .join('\n\n');
+  const marketText = [
+    ...item.comercio.exportacion.map((entry) => `Exportación — ${entry.pais}: ${entry.detalle}`),
+    ...item.comercio.importacion.map((entry) => `Importación — ${entry.pais}: ${entry.detalle}`),
+  ].join('\n\n');
+  const taxonomyLine = [
+    item.taxonomia.reino,
+    item.taxonomia.division,
+    item.taxonomia.clase,
+    item.taxonomia.familia,
+    item.taxonomia.genero,
+  ].join(' > ');
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -35,7 +49,7 @@ export default function EspecieDetailScreen() {
           <Pressable onPress={() => WebBrowser.openBrowserAsync('https://ecotec.edu.ec/')}>
             <Text style={styles.webLink}>Sitio Web</Text>
           </Pressable>
-          <Pressable style={styles.iconButton} onPress={() => toggleSaved(item.id)} hitSlop={8}>
+          <Pressable style={styles.iconButton} onPress={() => toggleSaved(item.slug)} hitSlop={8}>
             <MaterialIcons
               name={saved ? 'bookmark' : 'bookmark-border'}
               size={22}
@@ -47,10 +61,15 @@ export default function EspecieDetailScreen() {
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.heroImageWrap}>
-          <Image source={{ uri: item.image }} style={styles.heroImage} resizeMode="contain" />
+          <Image source={{ uri: item.multimediaPrincipal.imagenUrl }} style={styles.heroImage} resizeMode="contain" />
         </View>
-        <Text style={styles.name}>{item.name}</Text>
-        <Text style={styles.latin}>{item.latin}</Text>
+        <Text style={styles.name}>{item.nombreComun}</Text>
+        <Text style={styles.latin}>{item.nombreCientifico}</Text>
+
+        <View style={styles.block}>
+          <Text style={styles.blockTitle}>Descripción</Text>
+          <Text style={styles.blockBody}>{item.descripcion}</Text>
+        </View>
 
         <View style={styles.specCard}>
           <View style={styles.specHeader}>
@@ -58,45 +77,47 @@ export default function EspecieDetailScreen() {
           </View>
           <View style={styles.specRow}>
             <Text style={styles.specLabel}>Familia</Text>
-            <Text style={styles.specValue}>{item.family}</Text>
+            <Text style={styles.specValue}>{item.taxonomia.familia}</Text>
           </View>
           <View style={styles.specRow}>
-            <Text style={styles.specLabel}>Categoría</Text>
-            <View style={styles.categoryChips}>
-              {item.categories.map((c) => (
-                <View key={c} style={styles.categoryChip}>
-                  <Text style={styles.categoryChipText}>{c}</Text>
-                </View>
-              ))}
-            </View>
+            <Text style={styles.specLabel}>Clasificación</Text>
+            <Text style={[styles.specValue, styles.specValueRight]}>{item.etnobotanica.clasificacion}</Text>
           </View>
           <View style={styles.specRow}>
-            <Text style={styles.specLabel}>Partes Utilizadas</Text>
-            <Text style={styles.specValue}>{item.partsUsed}</Text>
+            <Text style={styles.specLabel}>Parte utilizada</Text>
+            <Text style={[styles.specValue, styles.specValueRight]}>{item.etnobotanica.parteUtilizada}</Text>
           </View>
           <View style={[styles.specRow, { borderBottomWidth: 0 }]}>
-            <Text style={styles.specLabel}>Usos Medicinales</Text>
-            <Text style={[styles.specValue, styles.specValueRight]}>{item.medicinalUses}</Text>
+            <Text style={styles.specLabel}>Uso tradicional</Text>
+            <Text style={[styles.specValue, styles.specValueRight]}>{item.etnobotanica.usoTradicional}</Text>
           </View>
+        </View>
+
+        <View style={styles.block}>
+          <Text style={styles.blockTitle}>Línea taxonómica</Text>
+          <Text style={styles.taxonomyText}>{taxonomyLine}</Text>
         </View>
 
         <View style={styles.block}>
           <Text style={styles.blockTitle}>Introducción</Text>
-          <Text style={styles.blockBody}>{item.intro}</Text>
+          <Text style={styles.blockBody}>{item.perfilEtnobotanico}</Text>
         </View>
 
         <View style={styles.block}>
           <Text style={styles.blockTitle}>Historia</Text>
-          <Text style={styles.blockBody}>{item.history}</Text>
+          <Text style={styles.blockBody}>{historyText}</Text>
         </View>
 
         <View style={styles.block}>
           <Text style={styles.blockTitle}>Composición Química</Text>
           <View style={styles.chemistryWrap}>
-            {item.chemistry.map((c) => (
-              <View key={c} style={styles.chemistryChip}>
+            {item.compuestosQuimicos.map((compound) => (
+              <View key={compound.nombre} style={styles.chemistryChip}>
                 <MaterialIcons name="science" size={14} color={Palette.primary} />
-                <Text style={styles.chemistryChipText}>{c}</Text>
+                <View style={styles.chemistryChipContent}>
+                  <Text style={styles.chemistryChipText}>{compound.nombre}</Text>
+                  {compound.detalle ? <Text style={styles.chemistryDetail}>{compound.detalle}</Text> : null}
+                </View>
               </View>
             ))}
           </View>
@@ -107,7 +128,7 @@ export default function EspecieDetailScreen() {
             <MaterialIcons name="public" size={20} color={Palette.primary} />
             <Text style={styles.marketTitle}>Mercado Global</Text>
           </View>
-          <Text style={styles.marketBody}>{item.market}</Text>
+          <Text style={styles.marketBody}>{marketText}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -180,18 +201,22 @@ const styles = StyleSheet.create({
   block: { marginBottom: Spacing.lg },
   blockTitle: { ...Type.headlineMd, fontSize: 21, color: Palette.primary, marginBottom: Spacing.sm },
   blockBody: { ...Type.bodyLg, color: Palette.onSurfaceVariant, lineHeight: 26 },
+  taxonomyText: { ...Type.bodyLg, color: Palette.onSurfaceVariant, lineHeight: 26 },
   chemistryWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chemistryChip: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 6,
     borderWidth: 1,
     borderColor: Palette.outlineVariant,
     paddingHorizontal: 14,
     paddingVertical: 9,
     borderRadius: Radius.DEFAULT,
+    maxWidth: '100%',
   },
+  chemistryChipContent: { flexShrink: 1 },
   chemistryChipText: { ...Type.labelCaps, color: Palette.onSurface },
+  chemistryDetail: { ...Type.caption, color: Palette.onSurfaceVariant, marginTop: 2 },
   marketCard: { backgroundColor: Palette.surfaceContainer, borderRadius: Radius.lg, padding: Spacing.md, marginBottom: Spacing.md },
   marketHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: Spacing.sm },
   marketTitle: { ...Type.headlineMd, fontSize: 20, color: Palette.primary },

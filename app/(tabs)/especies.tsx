@@ -8,11 +8,11 @@ import { species, speciesFamilies } from '@/constants/species';
 import { Palette, Radius, Spacing, Type } from '@/constants/theme';
 
 export default function EspeciesScreen() {
-  const [activeFamily, setActiveFamily] = useState<(typeof speciesFamilies)[number]>('Todas');
+  const [activeFamily, setActiveFamily] = useState<string>('Todas');
 
   const filtered = useMemo(() => {
     if (activeFamily === 'Todas') return species;
-    return species.filter((item) => item.family === activeFamily);
+    return species.filter((item) => item.taxonomia.familia === activeFamily);
   }, [activeFamily]);
 
   return (
@@ -20,7 +20,7 @@ export default function EspeciesScreen() {
       <TopAppBar variant="menu" />
       <FlatList
         data={filtered}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.slug}
         numColumns={2}
         columnWrapperStyle={styles.row}
         contentContainerStyle={styles.listContent}
