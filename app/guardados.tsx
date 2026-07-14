@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.marginMobile,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(191,202,186,0.3)',
+    borderBottomColor: 'rgba(183,201,218,0.3)',
   },
   iconButton: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   headerTitle: { ...Type.headlineMd, color: Palette.primary },

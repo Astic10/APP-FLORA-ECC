@@ -4,8 +4,8 @@ import { useRouter } from 'expo-router';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useSideMenu } from '@/contexts/side-menu-context';
 import { Palette, Spacing, Type } from '@/constants/theme';
+import { useSideMenu } from '@/contexts/side-menu-context';
 
 const LINKS = [
   { href: '/(tabs)', label: 'Inicio', icon: 'home' as const },
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: 'rgba(13,30,37,0.3)',
+    backgroundColor: 'rgba(10,35,60,0.3)',
   },
   drawer: {
     width: 288,
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     marginTop: 'auto',
     paddingVertical: Spacing.md,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(191,202,186,0.3)',
+    borderTopColor: 'rgba(183,201,218,0.3)',
     alignItems: 'center',
   },
   footerText: {

@@ -20,7 +20,7 @@ export const species: Species[] = [
     name: 'Menta',
     latin: 'Mentha x piperita',
     family: 'Lamiaceae',
-    accent: '#0d631b',
+    accent: '#0049A4',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuAwYe_u-9KIYuNwRaY859MdXcuERftMWjK2mt4RU-4VLCx_TC4ouoiUB49d7GvFXX7ouIfVpWPo9ij2V9h3bGeCZSyDSLDy-GCuFewntzkoPUVY0GfbS6lQw_uXPq-rSyb2kT3bIN7ef0dTUkniv-jE06m78XuhMH2uIXB_VBMEpQ1xpFSQGUGHu1XrIoo4Fj9P9KQiTbxftDafD1pSGtEbOpYP2Lqu2W65N3AkJ4DTxa6NYy3fHn7Sm00b5UrFcOzDnUGQXBZv1g',
     categories: ['Digestiva', 'Aromática'],
@@ -39,7 +39,7 @@ export const species: Species[] = [
     name: 'Manzanilla',
     latin: 'Matricaria chamomilla',
     family: 'Asteraceae',
-    accent: '#734d25',
+    accent: '#0A233C',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBvqHKPIKmtgkeZY33jpC9tP8-TJigV-t71ajmcWuDoVZXFxvkOvpSylGl_bFEAHdtE4sZrqXtEGJ0V3umvgsN1RYiJm5Z1s2-UXHg1dKCmRMu7tC_lxxsuNYo__UNV0K6514fz-KU9Q-dsaoXBaKidQAR3gNY7RPy0WHxuCf1HGYVN8Axs8bFLfu6J8LRHFZ4T_IRlvSoCVsH4jotd3AfZuOFLmeHvruEv_wZd34OXXJAUxRzvKiCmmZVCBY_TGMOqQSIj2R6gSg',
     categories: ['Calmante', 'Digestiva'],
@@ -58,7 +58,7 @@ export const species: Species[] = [
     name: 'Romero',
     latin: 'Salvia rosmarinus',
     family: 'Lamiaceae',
-    accent: '#0d631b',
+    accent: '#0049A4',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCA6mCBvZdRHdkxxrrV9wFNjvqR8f4yoVfdosd7aaEVeLB-kBeyhA6fFqb0396sLOSU2IjyrfKYQ5PtHSssSG7E31yXI6JPRfjIGsJQYE7daGQ6K27bsVI_Vo6BPtKDCTCK9I2cm47055IRIGJb6-li2WJ9w9SgjpOF6TQLCODiOhLQuxAWFceTk2zfz6nCNk3R1PR0z5QIdA_UEIwv6wMFm5q4KoqmUrfUbP_7dIixf1hdPOfvzA54XEsaJFhidRwq_JMI7ZSmQg',
     categories: ['Estimulante', 'Aromática'],
@@ -77,7 +77,7 @@ export const species: Species[] = [
     name: 'Caléndula',
     latin: 'Calendula officinalis',
     family: 'Asteraceae',
-    accent: '#734d25',
+    accent: '#0A233C',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDe5XkKW4J6NSYbtFG5rTZnHd0vBKnaMs-knC_8AzxLwY2QRj1xwQabeJfmtj2HvAQtVZIg6GfJgfnGe8l8DgSxrZMkMBbarcju1by5EvhziR-NBSePTgAtYq0CmKAOReb7_7zstR5hsbtbQsq3t_71Y4YJIWoRcEciCxDIqsdFMIFRHNwkSlEMzo2O6LzdoeN6OueECAd7Ie_aKX2vnlnCzntEU80wguaazVpQJggIZ4e_LrNRN8nYSav-Qv51h2JQFPFKys0a5A',
     categories: ['Cicatrizante', 'Antiinflamatoria'],
@@ -96,7 +96,7 @@ export const species: Species[] = [
     name: 'Ruda',
     latin: 'Ruta graveolens',
     family: 'Rutaceae',
-    accent: '#75584d',
+    accent: '#4DD0D1',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuC79s9WHi3MQMsPblM4QMWVmZ97dqXAoxGUXrlWIKI6Uh2IT7pPfnZl5udlWqXodkhqjNB-XKpdYCOkdUaO4H2xmRE2-4tzbW7-U5CBtoyS75HiFmxZRw9cqAB52-C8tIi0be0As623J7hs2uwSeCOkFWnHgo2L5sUHMbPLT3UcAj27AZfGFnJTpJ_bRuYoFZEXlZjHccHxWT7RAHw_T6Yfev4acjqxGdecgo0M_1ctPPuCFl17DLnyg7NI11OKVdo5aLbDG3D1og',
     categories: ['Tradicional', 'Repelente'],
@@ -115,7 +115,7 @@ export const species: Species[] = [
     name: 'Lavanda',
     latin: 'Lavandula angustifolia',
     family: 'Lamiaceae',
-    accent: '#0d631b',
+    accent: '#0049A4',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBX9bJg-kXHcwofswJt-kdYVzAXLTCd-6cNvXruzyH52Ede8_nHTxQ_tkrwVFxeVo3Jy0mC1ylFL8eOB-GKuZKptWvM3CAHH5TfSlqXaifzBw_KHWve3Ur0vJxQaahNp1V3J0VLc-wHB7BckbrmrFxEgB_qAujCq_Uwz3zvQvthgW2yXBUBoJd5MkdmQab_wwxdEZ7U-7wK2ZMQO2azSOzYfhi8NuIHllV2cHeV3-84rXKd1Kol9cEz2M76Bb9UY6ZIprzVjq7xLQ',
     categories: ['Calmante', 'Aromática'],
@@ -134,7 +134,7 @@ export const species: Species[] = [
     name: 'Naranja dulce',
     latin: 'Citrus sinensis',
     family: 'Rutaceae',
-    accent: '#75584d',
+    accent: '#4DD0D1',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCcV-4LoifeBZb_lSY1KK0p8GBBcu8pkJwcmON75XSUQAOoSo3zUxy9igRnJkBYtsLJvzbM8FvG8MUbOMj6pERd8ZpGqRhhLQy_Flvl1j2Uh4fZMFsUjcv2-wQ-Dka8ERCF8UYtU-fCSrQbNazXHYByCOPr98Gsx3HngbPqOBaBdAil2WZn99skQBTG7pZfPxWF6I-a9nCpezkZoMaREIGO8aa6mNPgHfsH8gZLpdDI8KCfpfCoUPk',
     categories: ['Alimenticia', 'Medicinal'],
@@ -153,7 +153,7 @@ export const species: Species[] = [
     name: 'Equinácea',
     latin: 'Echinacea purpurea',
     family: 'Asteraceae',
-    accent: '#734d25',
+    accent: '#0A233C',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCI6sbfd5U2GFMFRCdREfy8_Kh_TYY2kNZuni1NF4nXThgB8p9iPhXcUwocXRMsgvVGyPCPklJHLU7MGX6pa6DbBaz4F-dNp2u0Vl1ZNrX2BFMUm3XWyMIYzm3YBClUK9ZGfH7cE13Ubl5nAxljBjQTYLYRJG9aOjoOrD9O7IA1ZCo1P7cxmKDVn9S1IGbyfVWQlYirnHBh9LIQgec0Mv2rJIVu83PnlAPLTJvkXsoiv45XmKeTd4XUIwVp_PYx5hmOq3uLPfZmbw',
     categories: ['Inmunológica'],
@@ -172,7 +172,7 @@ export const species: Species[] = [
     name: 'Ginkgo',
     latin: 'Ginkgo biloba',
     family: 'Otras',
-    accent: '#0d631b',
+    accent: '#0049A4',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuB3sj0kvInl8fCUy523j5cU7MIS4iKHpMxPP-kbXKlyD6H7zNWztiFq6znCuVMrgdKSxnmJJqizzwzDBg3UGmgwvucygH30ZSRk9fUbkgONz7xeP40pfDfbD4JqgtGyPphX9GH8tiezWJvnaoEPdZa7oDs3vCpOcmhre-fM7e75bTk7-6QGYni6rVdD33xs1a5hSkfCGxSXCA8LfqfbSm7LA2zON1RC_UgnnXHdfgH0aXJJZVmI_aDuFNUK9njB66pNIxTMWOO7IA',
     categories: ['Circulatoria', 'Cognitiva'],
@@ -191,7 +191,7 @@ export const species: Species[] = [
     name: 'Sábila',
     latin: 'Aloe vera',
     family: 'Otras',
-    accent: '#0d631b',
+    accent: '#0049A4',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuAriHpf6EZa68kukHnDEMUKnl9TiY-xmXHq6I3PdPIzw9fAciyGwq6msaHO3uM8a8BL5auHZy6KBqMX_zAddUWg0kyWDw6DESJJE4yMuOLdFQVQrmv9RRjmbqejSa0iKX55qHTPO03PKbECms4TvLlJiMrOeR5JXNJSgJVrlcpTimMjUL6QMGF9cckKZtnG-BF4fcopafC2XZEaHO3MH0RHjzEv8SkeRxxyXuGj2SXYr5ONz9HvbhgSPtHqLbcnwG2MF_4HxPAgWg',
     categories: ['Cicatrizante', 'Dermatológica'],

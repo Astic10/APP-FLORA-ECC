@@ -32,7 +32,7 @@ export default function InicioScreen() {
 
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
-            <View style={[styles.statIcon, { backgroundColor: 'rgba(46,125,50,0.15)' }]}>
+            <View style={[styles.statIcon, { backgroundColor: 'rgba(10,35,60,0.15)' }]}>
               <MaterialIcons name="eco" size={20} color={Palette.primary} />
             </View>
             <View>
@@ -42,7 +42,7 @@ export default function InicioScreen() {
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statItem}>
-            <View style={[styles.statIcon, { backgroundColor: 'rgba(254,215,202,0.4)' }]}>
+            <View style={[styles.statIcon, { backgroundColor: 'rgba(207,245,245,0.4)' }]}>
               <MaterialIcons name="category" size={20} color={Palette.tertiary} />
             </View>
             <View>
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     gap: 10,
     backgroundColor: Palette.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: 'rgba(191,202,186,0.5)',
+    borderColor: 'rgba(183,201,218,0.5)',
     borderRadius: Radius.DEFAULT,
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     gap: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: 'rgba(191,202,186,0.3)',
+    borderColor: 'rgba(183,201,218,0.3)',
     paddingVertical: 16,
     marginBottom: Spacing.md,
   },
@@ -113,11 +113,11 @@ const styles = StyleSheet.create({
   statIcon: { width: 36, height: 36, borderRadius: 9999, alignItems: 'center', justifyContent: 'center' },
   statNumber: { ...Type.headlineMd, color: Palette.primary },
   statLabel: { ...Type.labelCaps, color: Palette.onSurfaceVariant, marginTop: 2 },
-  statDivider: { width: 1, backgroundColor: 'rgba(191,202,186,0.3)' },
+  statDivider: { width: 1, backgroundColor: 'rgba(183,201,218,0.3)' },
   hero: {
     backgroundColor: Palette.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: 'rgba(191,202,186,0.3)',
+    borderColor: 'rgba(183,201,218,0.3)',
     borderRadius: Radius.lg,
     overflow: 'hidden',
     padding: Spacing.md,
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   },
   heroBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: 'rgba(115,77,37,0.1)',
+    backgroundColor: 'rgba(10,35,60,0.1)',
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 9999,
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   heroButtonText: { ...Type.bodyMd, fontFamily: Type.labelCaps.fontFamily, color: Palette.onPrimary },
-  gallery: { flexDirection: 'row', flexWrap: 'wrap', gap: 1, backgroundColor: 'rgba(191,202,186,0.3)' },
+  gallery: { flexDirection: 'row', flexWrap: 'wrap', gap: 1, backgroundColor: 'rgba(183,201,218,0.3)' },
   galleryCell: { width: '49.7%', aspectRatio: 1, backgroundColor: Palette.surfaceContainerLowest, padding: 4 },
   galleryImage: { width: '100%', height: '100%', borderRadius: 6 },
 });

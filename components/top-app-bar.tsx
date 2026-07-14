@@ -61,9 +61,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.marginMobile,
-    backgroundColor: 'rgba(244,250,255,0.95)',
+    backgroundColor: 'rgba(242,248,255,0.95)',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(191,202,186,0.3)',
+    borderBottomColor: 'rgba(183,201,218,0.3)',
   },
   iconButton: {
     width: 40,

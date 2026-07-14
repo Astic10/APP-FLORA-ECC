@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Palette.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: 'rgba(191,202,186,0.3)',
+    borderColor: 'rgba(183,201,218,0.3)',
     borderRadius: Radius.DEFAULT,
     overflow: 'hidden',
   },
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   info: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(191,202,186,0.3)',
+    borderTopColor: 'rgba(183,201,218,0.3)',
   },
   name: {
     ...Type.headlineMd,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   familyRow: {
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(191,202,186,0.3)',
+    borderTopColor: 'rgba(183,201,218,0.3)',
   },
   family: {
     ...Type.labelCaps,

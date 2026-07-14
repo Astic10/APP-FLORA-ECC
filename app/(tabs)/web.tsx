@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     padding: Spacing.md,
-    backgroundColor: 'rgba(13,99,27,0.55)',
+    backgroundColor: 'rgba(0,73,164,0.55)',
   },
   labCaption: { ...Type.headlineMd, fontSize: 18, color: Palette.white },
   aboutSection: { paddingHorizontal: Spacing.marginMobile, paddingVertical: Spacing.lg },

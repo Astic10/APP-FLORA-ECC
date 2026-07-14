@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   filters: { gap: 12, paddingBottom: Spacing.lg },
   chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: Radius.full },
   chipActive: { backgroundColor: Palette.primary },
-  chipInactive: { backgroundColor: Palette.surfaceContainer, borderWidth: 1, borderColor: 'rgba(191,202,186,0.5)' },
+  chipInactive: { backgroundColor: Palette.surfaceContainer, borderWidth: 1, borderColor: 'rgba(183,201,218,0.5)' },
   chipText: { ...Type.labelCaps },
   chipTextActive: { color: Palette.onPrimary },
   chipTextInactive: { color: Palette.onSurfaceVariant },

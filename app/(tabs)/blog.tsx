@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   headerSection: {
     paddingVertical: Spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(191,202,186,0.3)',
+    borderBottomColor: 'rgba(183,201,218,0.3)',
     marginBottom: Spacing.md,
   },
   title: { ...Type.headlineLgMobile, color: Palette.onSurface, marginBottom: 6 },
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   featuredCard: {
     backgroundColor: Palette.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: 'rgba(191,202,186,0.3)',
+    borderColor: 'rgba(183,201,218,0.3)',
     marginBottom: Spacing.md,
   },
   featuredImage: { width: '100%', aspectRatio: 4 / 3, backgroundColor: Palette.surfaceContainerHigh },
@@ -94,11 +94,11 @@ const styles = StyleSheet.create({
   excerpt: { ...Type.bodyMd, color: Palette.onSurfaceVariant, marginBottom: 12 },
   excerptSmall: { fontFamily: Type.bodyMd.fontFamily, fontSize: 14, lineHeight: 20, color: Palette.onSurfaceVariant, marginBottom: 10 },
   readLink: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
-  readLinkText: { ...Type.labelCaps, color: Palette.brown, borderBottomWidth: 1, borderBottomColor: 'rgba(141,110,99,0.3)', paddingBottom: 3 },
+  readLinkText: { ...Type.labelCaps, color: Palette.brown, borderBottomWidth: 1, borderBottomColor: 'rgba(0,73,164,0.3)', paddingBottom: 3 },
   articleCard: {
     backgroundColor: Palette.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: 'rgba(191,202,186,0.3)',
+    borderColor: 'rgba(183,201,218,0.3)',
     padding: Spacing.md,
     marginBottom: Spacing.md,
   },
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   shortList: {
     backgroundColor: Palette.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: 'rgba(191,202,186,0.3)',
+    borderColor: 'rgba(183,201,218,0.3)',
     padding: Spacing.md,
   },
   shortListTitle: {
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
     paddingBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(191,202,186,0.3)',
+    borderBottomColor: 'rgba(183,201,218,0.3)',
   },
   shortItem: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: Palette.hairline },
   shortDate: { ...Type.caption, color: Palette.tertiary, marginBottom: 4 },
