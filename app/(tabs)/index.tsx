@@ -2,6 +2,7 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { species, speciesFamilies } from '@/constants/species';
 
 import { TopAppBar } from '@/components/top-app-bar';
 import { Palette, Radius, Shadow, Spacing, Type } from '@/constants/theme';
@@ -36,7 +37,7 @@ export default function InicioScreen() {
               <MaterialIcons name="eco" size={20} color={Palette.primary} />
             </View>
             <View>
-              <Text style={styles.statNumber}>27</Text>
+              <Text style={styles.statNumber}>{species.length}</Text>
               <Text style={styles.statLabel}>Especies Catalogadas</Text>
             </View>
           </View>
@@ -46,7 +47,7 @@ export default function InicioScreen() {
               <MaterialIcons name="category" size={20} color={Palette.tertiary} />
             </View>
             <View>
-              <Text style={[styles.statNumber, { color: Palette.tertiary }]}>10</Text>
+              <Text style={[styles.statNumber, { color: Palette.tertiary }]}>{speciesFamilies.length - 1}</Text>
               <Text style={styles.statLabel}>Familias Botánicas</Text>
             </View>
           </View>

@@ -1,29 +1,30 @@
 import { useRouter } from 'expo-router';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { Species } from '@/constants/species';
+import { getAccentByFamily, type Species } from '@/constants/species';
 import { Palette, Radius, Type } from '@/constants/theme';
 
 export function SpecimenCard({ item }: { item: Species }) {
   const router = useRouter();
+  const accentColor = getAccentByFamily(item.taxonomia.familia);
 
   return (
     <Pressable
       style={styles.card}
-      onPress={() => router.push({ pathname: '/especie/[id]', params: { id: item.id } })}>
-      <View style={[styles.accentBar, { backgroundColor: item.accent }]} />
+      onPress={() => router.push({ pathname: '/especie/[id]', params: { id: item.slug } })}>
+      <View style={[styles.accentBar, { backgroundColor: accentColor }]} />
       <View style={styles.imageWrap}>
-        <Image source={{ uri: item.image }} style={styles.image} resizeMode="cover" />
+        <Image source={{ uri: item.multimediaPrincipal.imagenUrl }} style={styles.image} resizeMode="cover" />
       </View>
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>
-          {item.name}
+          {item.nombreComun}
         </Text>
         <Text style={styles.latin} numberOfLines={1}>
-          {item.latin}
+          {item.nombreCientifico}
         </Text>
         <View style={styles.familyRow}>
-          <Text style={[styles.family, { color: item.accent }]}>{item.family.toUpperCase()}</Text>
+          <Text style={[styles.family, { color: accentColor }]}>{item.taxonomia.familia.toUpperCase()}</Text>
         </View>
       </View>
     </Pressable>
