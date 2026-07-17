@@ -10,7 +10,7 @@ import { useSaved } from '@/contexts/saved-context';
 export default function GuardadosScreen() {
   const router = useRouter();
   const { savedIds, toggleSaved } = useSaved();
-  const savedSpecies = species.filter((item) => savedIds.includes(item.id));
+  const savedSpecies = species.filter((item) => savedIds.includes(item.slug));
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -34,21 +34,21 @@ export default function GuardadosScreen() {
         ) : (
           savedSpecies.map((item) => (
             <Pressable
-              key={item.id}
+              key={item.slug}
               style={styles.card}
-              onPress={() => router.push({ pathname: '/especie/[id]', params: { id: item.id } })}>
+              onPress={() => router.push({ pathname: '/especie/[id]', params: { id: item.slug } })}>
               <View style={styles.thumbWrap}>
-                <Image source={{ uri: item.image }} style={styles.thumb} resizeMode="cover" />
+                <Image source={{ uri: item.multimediaPrincipal.imagenUrl }} style={styles.thumb} resizeMode="cover" />
               </View>
               <View style={styles.cardInfo}>
                 <Text style={styles.cardName} numberOfLines={1}>
-                  {item.name}
+                  {item.nombreComun}
                 </Text>
                 <Text style={styles.cardLatin} numberOfLines={1}>
-                  {item.latin}
+                  {item.nombreCientifico}
                 </Text>
               </View>
-              <Pressable style={styles.bookmarkButton} onPress={() => toggleSaved(item.id)} hitSlop={8}>
+              <Pressable style={styles.bookmarkButton} onPress={() => toggleSaved(item.slug)} hitSlop={8}>
                 <MaterialIcons name="bookmark" size={22} color={Palette.primary} />
               </Pressable>
             </Pressable>

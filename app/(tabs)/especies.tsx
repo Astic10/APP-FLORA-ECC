@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialIcons } from '@expo/vector-icons';
 
 import { SpecimenCard } from '@/components/specimen-card';
 import { TopAppBar } from '@/components/top-app-bar';
@@ -69,9 +70,20 @@ export default function EspeciesScreen() {
                         setActiveFamily(item);
                         filtersRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.5 });
                       }}>
-                      <Text style={[styles.chipText, active ? styles.chipTextActive : styles.chipTextInactive]}>
-                        {item}
-                      </Text>
+                      {active && item !== 'Todas' ? (
+                        <View style={styles.chipActiveInner}>
+                          <Text style={[styles.chipText, active ? styles.chipTextActive : styles.chipTextInactive]}>
+                            {item}
+                          </Text>
+                          <Pressable onPress={() => setActiveFamily('Todas')} hitSlop={6}>
+                            <MaterialIcons name="close" size={12} color={Palette.onPrimary} />
+                          </Pressable>
+                        </View>
+                      ) : (
+                        <Text style={[styles.chipText, active ? styles.chipTextActive : styles.chipTextInactive]}>
+                          {item}
+                        </Text>
+                      )}
                     </Pressable>
                   );
                 }}
@@ -137,6 +149,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: Radius.full },
+  chipActiveInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipActive: { backgroundColor: Palette.primary, borderWidth: 1, borderColor: Palette.onPrimary },
   chipInactive: { backgroundColor: Palette.surfaceContainer, borderWidth: 1, borderColor: 'rgba(183,201,218,0.5)' },
   chipText: { ...Type.labelCaps },
